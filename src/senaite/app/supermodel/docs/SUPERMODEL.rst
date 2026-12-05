@@ -340,6 +340,17 @@ A `SuperModel` can also return all content fields as a dictionary::
     >>> data.get("Priority")
     '3'
 
+Rich text values are converted to their raw text::
+
+    >>> from plone.app.textfield.value import RichTextValue
+    >>> text = RichTextValue(u"<p>Hello W\xf6rld</p>", "text/html",
+    ...                      "text/x-html-safe")
+    >>> supermodel.stringify(text)
+    '<p>Hello W\xc3\xb6rld</p>'
+
+    >>> supermodel.stringify(RichTextValue())
+    ''
+
 
 Internal Caching
 ----------------
