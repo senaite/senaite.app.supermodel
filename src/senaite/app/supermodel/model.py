@@ -26,6 +26,7 @@ import Missing
 from bika.lims import api
 from bika.lims.interfaces.field import IUIDReferenceField as IATUIDReference
 from DateTime import DateTime
+from plone.app.textfield.value import RichTextValue
 from Products.CMFPlone.utils import safe_callable
 from Products.CMFPlone.utils import safe_hasattr
 from Products.ZCatalog.Lazy import LazyMap
@@ -559,6 +560,9 @@ class SuperModel(object):
         # DateTime -> ISO8601 format
         elif isinstance(value, (DateTime)):
             return value.ISO8601()
+        # RichTextValue -> raw text, its str() is only a hint message
+        elif isinstance(value, RichTextValue):
+            return six.ensure_str(value.raw or "")
         # Image/Files -> filename
         elif safe_hasattr(value, "filename"):
             return value.filename
