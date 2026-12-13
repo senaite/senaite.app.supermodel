@@ -1,6 +1,7 @@
 2.7.0 (unreleased)
 ------------------
 
+- #40 Fix rich text values are stored as a hint message in snapshots
 - #38 Code cleanup
 - #37 Do not mask AttributeErrors raised in properties of subclasses
 - #36 Reset all internal caches on flush and copy
